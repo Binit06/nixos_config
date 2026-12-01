@@ -27,12 +27,12 @@
         playerctl
         mprisence
         mpv
-        
+ 
         #dev
         github-cli gcc gnumake gdb python3 nodejs clang-tools
         inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-cli
         obsidian
-        
+
         #misc
         lutris
         qbittorrent
@@ -51,6 +51,9 @@
         rofi
         rofimoji
         bc
+
+        #mango
+        inputs.mango.packages.${pkgs.stdenv.hostPlatform.system}.mango
     ];
 
     programs.obs-studio = {
@@ -101,6 +104,40 @@
             fade = 1;
             brightness = 1.0;
             adjustment-method = "wayland";
+        };
+    };
+
+    services.swayidle = 
+    let
+        lock = "${pkgs.swaylock}/bin/swaylock --daemonize";
+        display = status: "${pkgs.wlopm}/bin/wlopm --${status} '*'";
+    in
+    {
+        enable = true;
+        timeouts = [
+            {
+                timeout = 295;
+                command = "${pkgs.libnotify}/bin/notify-send 'Locking in 5 seconds' -t 5000";
+            }
+            {
+                timeout = 300;
+                command = lock;
+            }
+            {
+                timeout = 315;
+                command = display "off";
+                resumeCommand = display "on";
+            }
+            {
+                timeout = 600;
+                command = "${pkgs.systemd}/bin/systemctl suspend";
+            }
+        ];
+        events = {
+            before-sleep = "${display "off"}; ${lock}";
+            after-resume = display "on";
+            lock = "${display "off"}; ${lock}";
+            unlock = display "on";
         };
     };
 

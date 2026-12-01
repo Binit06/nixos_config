@@ -1,0 +1,171 @@
+/* minimal black — one accent (white), red only for urgent/critical */
+
+* {
+    all: unset;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+}
+
+window#waybar {
+    background-color: #000000;
+    color: #ffffff;
+    border-bottom: 1px solid #222222;
+}
+
+tooltip {
+    background-color: #0a0a0a;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+tooltip label {
+    color: #d0d0d0;
+}
+
+/* ---------- all modules: flat, no pills ---------- */
+
+#clock,
+#mpris,
+#cpu,
+#memory,
+#custom-gpu-temp,
+#custom-gpu-usage,
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#tray,
+#window {
+    padding: 0 12px;
+    color: #a0a0a0;
+}
+
+/* ---------- workspaces ---------- */
+
+#workspaces button {
+    padding: 0 8px;
+    color: #555555;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    color: #ffffff;
+    background-color: #3f464c;
+    border-bottom: 2px solid #ffffff;
+}
+
+#workspaces button.urgent {
+    color: #ff5555;
+    border-bottom: 2px solid #ff5555;
+}
+
+/* ---------- window title ---------- */
+
+#window {
+    color: #777777;
+}
+
+/* ---------- clock ---------- */
+
+#clock {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* ---------- media ---------- */
+
+#mpris {
+    color: #d0d0d0;
+}
+
+#mpris.paused {
+    color: #555555;
+}
+
+#cava {
+    padding: 0 12px;
+    color: #cba6f7;
+}
+
+/* ---------- states ---------- */
+
+#network.disconnected,
+#pulseaudio.muted {
+    color: #555555;
+}
+
+#battery.warning:not(.charging) {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+#battery.critical:not(.charging) {
+    color: #ff5555;
+    font-weight: bold;
+}
+
+#battery.charging {
+    color: #ffffff;
+}
+
+/* ---------- tray (rightmost) ---------- */
+
+#tray {
+    padding: 0 12px 0 6px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* ---------- tray context menu ---------- */
+
+menu {
+    background-color: #0a0a0a;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+menu menuitem {
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: #d0d0d0;
+}
+
+menu menuitem:hover {
+    background-color: #222222;
+    color: #ffffff;
+}
+
+menu menuitem:disabled {
+    color: #555555;
+}
+
+menu separator {
+    background-color: #222222;
+    min-height: 1px;
+    margin: 4px 0;
+}
+
+menu menuitem label {
+    color: inherit;
+}
+#custom-cpucat {
+    font-family: "Waycat";
+    font-size: 20px;
+    font-weight: bold;
+    color: #555555;
+    padding: 0 8px;
+}
+

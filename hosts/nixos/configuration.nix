@@ -11,6 +11,7 @@
     ../../modules/desktop.nix
     ../../modules/audio.nix
     ../../modules/fonts.nix
+    inputs.mango.nixosModules.mango
   ];
 
   # Boot
@@ -101,13 +102,21 @@
     file
     ddcutil
     ffmpeg
+    ntfs3g
+    wlr-randr
+    wlopm
   ];
 
   programs.nix-ld.enable = true;
+  programs.appimage = {
+      enable = true;
+      binfmt = true;
+  };
   programs.neovim = {
     enable = true;
     defaultEditor = true;
   };
+  programs.mango.enable = true;
 
   system.stateVersion = "26.05";
 }
