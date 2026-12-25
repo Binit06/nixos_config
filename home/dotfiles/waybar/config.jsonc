@@ -5,7 +5,7 @@
   "height": 34,
   "reload_style_on_change": true,
 
-  "modules-left": ["ext/workspaces", "mango/window"],
+  "modules-left": ["ext/workspaces"],
   "modules-right": [
     "custom/cpucat",
     "mpris",
@@ -24,13 +24,6 @@
     "disable-scroll": false,
     "tooltip": false,
     "on-click": "activate",
-  },
-
-  "mango/window": {
-    "format": "{app_id} · {title}",
-    "max-length": 60,
-    "separate-outputs": true,
-    "tooltip": false
   },
 
   "clock": {
@@ -52,9 +45,11 @@
   },
 
   "mpris": {
-    "format": "{status_icon} {dynamic}",
-    "dynamic-order": ["artist", "title"],
-    "dynamic-len": 34,
+    "format": "{status_icon} {artist} - {title}",
+    "format-stopped": "{status_icon} Stopped",
+    "format-disconnected": "",
+    "artist-len": 15,
+    "title-len": 20,
     "status-icons": {
       "playing": "󰎆",
       "paused": "󰏤",

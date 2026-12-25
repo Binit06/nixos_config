@@ -8,6 +8,7 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
+#include <signal.h>
 
 #define MAX_PROCS 8192
 #define WAKE_CYCLES 2
@@ -69,7 +70,7 @@ static bool check_spawn(void) {
         int pid = atoi(ent->d_name);
         if (pid <= 0) continue;
 
-        snprintf(path, sizeof(path), "%s/stat", ent->d_name);
+        snprintf(path, sizeof(path), "%d/stat", pid);
         int fd = openat(dfd, path, O_RDONLY);
         if (fd < 0) continue;
 
@@ -141,6 +142,7 @@ static void fast_sleep(void) {
 }
 
 int main(void) {
+    signal(SIGPIPE, SIG_DFL);
     setvbuf(stdout, NULL, _IOLBF, 0);
     int awake_cycles_left = 0;
 
@@ -149,7 +151,7 @@ int main(void) {
 
         if (awake_cycles_left > 0) {
             for (size_t i = 0; i < sizeof(AWAKE_FRAMES) / sizeof(AWAKE_FRAMES[0]); i++) {
-                puts(AWAKE_FRAMES[i]);
+                if (puts(AWAKE_FRAMES[i]) == EOF) return 0;
                 fast_sleep();
             }
             awake_cycles_left--;
@@ -159,7 +161,7 @@ int main(void) {
                     awake_cycles_left = WAKE_CYCLES;
                     break;
                 }
-                puts(SLEEP_FRAMES[i]);
+                if (puts(SLEEP_FRAMES[i]) == EOF) return 0;
                 fast_sleep();
             }
         }

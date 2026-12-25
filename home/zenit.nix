@@ -16,7 +16,6 @@
         #browsing
         firefox
         brave
-        vesktop
 
         #fonts
         nerd-fonts.jetbrains-mono
@@ -46,7 +45,7 @@
         swayidle
         swaylock
         swaybg
-        swayimg
+        imv
         cliphist
         rofi
         rofimoji
